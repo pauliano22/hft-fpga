@@ -202,7 +202,7 @@ All three must pass green for the project to be considered working.
 Generates test data. Two modes: from a CSV of historical prices, or synthetic random walk. Outputs binary ITCH messages.
 
 ### Read: `sim/scripts/verify_trace.py`
-The bit-accuracy checker. Compares golden and hardware traces field-by-field.
+A field-by-field bit-accuracy checker, written as a template for diffing a `golden_trace.csv` against a `verilator_trace.csv`. Nothing in this repo generates those two files yet, so it won't run as-is — the bit-accuracy check that actually runs today is the inline golden-model comparison inside `sim/verilator/sim_main.cpp` (see `ARCHITECTURE.md`'s Verification Strategy section).
 
 ### Read: `sim/scripts/capture_waveform.sh`
 Sets up GTKWave to view the FST waveform with the right signals pre-loaded.

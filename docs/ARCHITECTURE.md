@@ -325,9 +325,9 @@ In hardware verification, the "golden model" is the trusted reference. You run t
 
 1. **Golden Model + Sanitizers**: The CI debug build (`make debug`) compiles the golden model with AddressSanitizer + UndefinedBehaviorSanitizer to prove the reference implementation is memory-safe (no leaks, no out-of-bounds access). A stricter `make valgrind` target also exists but is run manually, not in CI (see [LEARNING_GUIDE.md](LEARNING_GUIDE.md)).
 
-2. **Verilator Simulation**: Compiles SystemVerilog into C++ and runs a cycle-accurate simulation. The testbench feeds ITCH packets and checks parser outputs.
+2. **Verilator Simulation**: Compiles SystemVerilog into C++ and runs a cycle-accurate simulation. The testbench feeds ITCH packets and checks parser outputs. It also links the golden model directly into the harness (`sim/verilator/sim_main.cpp`) and compares `best_bid` after every message in-process, reporting a running match/mismatch count — this is the bit-accuracy check that actually runs today, in CI's `verilator` job.
 
-3. **Trace Comparison**: `verify_trace.py` compares golden and hardware traces field-by-field, proving bit-accuracy.
+3. **Trace Comparison**: `sim/scripts/verify_trace.py` compares golden and hardware traces field-by-field from `golden_trace.csv` / `verilator_trace.csv` files, as shown in the diagram above. Nothing in this repo currently generates those two CSVs, so treat this as a template for a more detailed, file-based diff you can wire up yourself — not a step that runs as-is. `sim/compare.py` is a closer-to-working starting point: it runs the golden model and the Verilator sim on the same input and reports latency stats, but it only diffs `best_bid`/order counts loosely, not a full per-field trace (see the `NOTE` it prints).
 
 ---
 
