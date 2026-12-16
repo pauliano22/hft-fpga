@@ -243,12 +243,14 @@ A LOB tracks all outstanding buy and sell orders for a stock, organized by price
 
 **The spread** is the gap between best bid and best ask ($150.05 - $150.00 = $0.05 in this example). This is where market makers profit.
 
-### How Matching Works
+### How Matching Works (Conceptually)
 
-When a new order arrives:
-1. **Buy order at $150.10**: Price ≥ best ask ($150.05), so it **crosses** — we match against the ask, fill 200 shares at $150.05, and the remaining quantity goes on the bid book.
-2. **Sell order at $149.80**: Price ≤ best bid ($150.00), so it **crosses** — we match against the bid.
+This is how a limit order book *in general* decides whether an incoming order crosses the spread:
+1. **Buy order at $150.10**: Price ≥ best ask ($150.05), so it **crosses** — the exchange matches it against the ask, filling 200 shares at $150.05, and the remaining quantity goes on the bid book.
+2. **Sell order at $149.80**: Price ≤ best bid ($150.00), so it **crosses** — the exchange matches it against the bid.
 3. **Buy order at $149.90**: Price < best ask, so **no match** — add to bid book.
+
+This project does not implement its own order-crossing logic. The exchange has already matched orders before publishing the ITCH feed, so `lob.cpp`'s `process_one()` only replays Add/Delete/Execute/Cancel/Replace messages into per-price-level share counts — it never checks whether an incoming order's price crosses the opposite side's best price.
 
 ### BRAM-Partitioned Design
 
