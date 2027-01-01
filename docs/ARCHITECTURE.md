@@ -441,5 +441,5 @@ The MoE router and expert kernels pipeline at II=1, but the matching engine (LOB
 |----------|-------------|------------|--------------|-----------------|
 | LUTs | ~500 | ~2,000 | ~3,000 | ~1,000 |
 | FFs | ~300 | ~1,000 | ~1,500 | ~500 |
-| DSPs | 0 | 64 | 128 | 0 |
+| DSPs | 0 | 64 | ~288 | 0 |
 | BRAM | 0 | 2 | 4 | 8 |
